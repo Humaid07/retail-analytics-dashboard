@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { format, subDays, subYears } from 'date-fns'
 
-const today = new Date()
 const defaultFilters = {
-  start_date: format(subDays(today, 90), 'yyyy-MM-dd'),
-  end_date: format(today, 'yyyy-MM-dd'),
-  compare_start: format(subYears(subDays(today, 90), 1), 'yyyy-MM-dd'),
-  compare_end: format(subYears(today, 1), 'yyyy-MM-dd'),
+  start_date: '2024-01-01',
+  end_date: '2024-12-31',
+  compare_start: '2023-01-01',
+  compare_end: '2023-12-31',
   regions: [],
   brands: [],
 }

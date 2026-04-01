@@ -6,9 +6,22 @@ function formatValue(value, type) {
   return value
 }
 
-export default function KPICard({ title, value, valueType = 'currency', changePct, icon }) {
+export default function KPICard({ title, value, valueType = 'currency', changePct, icon, isLoading }) {
   const hasChange = changePct !== null && changePct !== undefined
   const isPositive = changePct >= 0
+
+  if (isLoading) {
+    return (
+      <div className="kpi-card">
+        <div className="kpi-card__header">
+          <span className="kpi-card__icon">{icon}</span>
+          <span className="kpi-card__title">{title}</span>
+        </div>
+        <div className="skeleton" style={{ width: '70%', height: 28, marginTop: 8 }} />
+        <div className="skeleton" style={{ width: '50%', height: 14, marginTop: 8 }} />
+      </div>
+    )
+  }
 
   return (
     <div className="kpi-card">

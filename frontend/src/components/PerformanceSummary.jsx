@@ -1,3 +1,5 @@
+const QUOTA_MSG = 'Summary unavailable. Please review the KPI data directly.'
+
 export default function PerformanceSummary({ data, isLoading, error }) {
   if (isLoading) {
     return (
@@ -15,14 +17,40 @@ export default function PerformanceSummary({ data, isLoading, error }) {
 
   if (error) {
     return (
-      <div className="summary-card summary-card--error">
+      <div className="summary-card">
         <h3>AI Performance Summary</h3>
-        <p>Unable to generate summary. Please try again.</p>
+        <div className="ai-unavailable">
+          <span className="ai-unavailable__icon">⚠️</span>
+          <div>
+            <p className="ai-unavailable__title">OpenAI credits required</p>
+            <p className="ai-unavailable__detail">
+              Add billing at <strong>platform.openai.com/billing</strong> to enable AI summaries.
+            </p>
+          </div>
+        </div>
       </div>
     )
   }
 
-  if (!data?.summary) return null
+  // Catch the fallback message returned when OpenAI quota is exceeded
+  if (!data?.summary || data.summary === QUOTA_MSG) {
+    return (
+      <div className="summary-card">
+        <div className="summary-card__header">
+          <h3>AI Performance Summary</h3>
+        </div>
+        <div className="ai-unavailable">
+          <span className="ai-unavailable__icon">⚠️</span>
+          <div>
+            <p className="ai-unavailable__title">OpenAI credits required</p>
+            <p className="ai-unavailable__detail">
+              Add billing at <strong>platform.openai.com/billing</strong> to enable AI summaries.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   const paragraphs = data.summary.split('\n\n').filter(Boolean)
 

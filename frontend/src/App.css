@@ -184,6 +184,21 @@ body {
 .summary-card__disclaimer { font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; }
 .summary-card--error p { color: var(--red); }
 
+/* ── AI Unavailable state ─────────────────────────────────────────────────── */
+.ai-unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(245,158,11,.08);
+  border: 1px solid rgba(245,158,11,.25);
+  border-radius: 8px;
+}
+.ai-unavailable__icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.ai-unavailable__title  { font-size: 13px; font-weight: 600; color: var(--amber); margin-bottom: 4px; }
+.ai-unavailable__detail { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.ai-unavailable__detail strong { color: var(--text-primary); }
+
 /* ── AI Badge ─────────────────────────────────────────────────────────────── */
 .ai-badge {
   font-size: 10px;

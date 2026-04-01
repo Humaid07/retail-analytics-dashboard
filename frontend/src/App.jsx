@@ -9,6 +9,7 @@ import { useOpportunities } from './hooks/useOpportunities'
 import FilterBar from './components/FilterBar'
 import KPICard from './components/KPICard'
 import TrendsChart from './components/TrendsChart'
+import RegionChart from './components/RegionChart'
 import OutletTable from './components/OutletTable'
 import PerformanceSummary from './components/PerformanceSummary'
 import OpportunitiesPanel from './components/OpportunitiesPanel'
@@ -18,11 +19,12 @@ import './App.css'
 const queryClient = new QueryClient()
 
 const KPI_CONFIG = [
-  { key: 'total_sales',      title: 'Total Sales',       changeKey: 'total_sales_change_pct',   icon: '💰', type: 'currency' },
-  { key: 'transactions',     title: 'Transactions',      changeKey: 'transactions_change_pct',  icon: '🧾', type: 'number'   },
-  { key: 'total_margin',     title: 'Gross Margin',      changeKey: 'total_margin_change_pct',  icon: '📊', type: 'currency' },
-  { key: 'inventory_value',  title: 'Inventory Value',   changeKey: null,                       icon: '📦', type: 'currency' },
-  { key: 'aov',              title: 'Avg Order Value',   changeKey: 'aov_change_pct',           icon: '🛒', type: 'currency' },
+  { key: 'total_sales',     title: 'Total Sales',       changeKey: 'total_sales_change_pct',  icon: '💰', type: 'currency' },
+  { key: 'transactions',    title: 'Transactions',      changeKey: 'transactions_change_pct', icon: '🧾', type: 'number'   },
+  { key: 'total_margin',    title: 'Gross Margin',      changeKey: 'total_margin_change_pct', icon: '📊', type: 'currency' },
+  { key: 'margin_pct',      title: 'Margin %',          changeKey: null,                      icon: '📈', type: 'percent'  },
+  { key: 'inventory_value', title: 'Inventory Value',   changeKey: null,                      icon: '📦', type: 'currency' },
+  { key: 'aov',             title: 'Avg Order Value',   changeKey: 'aov_change_pct',          icon: '🛒', type: 'currency' },
 ]
 
 function Dashboard() {
@@ -30,10 +32,10 @@ function Dashboard() {
   const [activeFilters, setActiveFilters] = useState(filters)
   const [activeTab, setActiveTab] = useState('overview')
 
-  const kpis         = useKPIs(activeFilters)
-  const trends       = useTrends(activeFilters)
-  const outlets      = useOutlets(activeFilters)
-  const summary      = useSummary(activeFilters)
+  const kpis          = useKPIs(activeFilters)
+  const trends        = useTrends(activeFilters)
+  const outlets       = useOutlets(activeFilters)
+  const summary       = useSummary(activeFilters)
   const opportunities = useOpportunities(activeFilters)
 
   const applyFilters = () => setActiveFilters({ ...filters })
@@ -62,6 +64,7 @@ function Dashboard() {
 
       {activeTab === 'overview' && (
         <main className="main-content">
+          {/* KPI Cards */}
           <section className="kpi-grid">
             {KPI_CONFIG.map(({ key, title, changeKey, icon, type }) => (
               <KPICard
@@ -71,6 +74,7 @@ function Dashboard() {
                 valueType={type}
                 changePct={changeKey ? kpis.data?.[changeKey] : null}
                 icon={icon}
+                isLoading={kpis.isLoading}
               />
             ))}
           </section>
@@ -79,6 +83,7 @@ function Dashboard() {
             <div className="error-banner">Failed to load KPIs: {kpis.error.message}</div>
           )}
 
+          {/* Trends + Summary */}
           <div className="two-col">
             <TrendsChart data={trends.data} />
             <PerformanceSummary
@@ -88,11 +93,15 @@ function Dashboard() {
             />
           </div>
 
-          <OpportunitiesPanel
-            data={opportunities.data}
-            isLoading={opportunities.isLoading}
-            error={opportunities.error}
-          />
+          {/* Region Breakdown + Opportunities */}
+          <div className="two-col">
+            <RegionChart data={outlets.data} />
+            <OpportunitiesPanel
+              data={opportunities.data}
+              isLoading={opportunities.isLoading}
+              error={opportunities.error}
+            />
+          </div>
         </main>
       )}
 
